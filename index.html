@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Piece - L'Aventure des Chapeaux de Paille</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Roboto:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animations avancées */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-15px) rotate(1deg); }
+            66% { transform: translateY(-5px) rotate(-1deg); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.3), 
+                           inset 0 0 20px rgba(255, 215, 0, 0.1); 
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 
+                           inset 0 0 30px rgba(255, 215, 0, 0.2); 
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: rotate(0deg) scale(0); }
+            50% { opacity: 1; transform: rotate(180deg) scale(1); }
+        }
+        
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70%/60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40%/50% 60% 30% 60%; }
+        }
+        
+        @keyframes particles {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Particules de fond */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #FFD700, transparent);
+            border-radius: 50%;
+            animation: particles 8s linear infinite;
+        }
+        
+        /* Étoiles animées en arrière-plan */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #FFD700;
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+        }
+        
+        /* Page d'accueil spectaculaire */
+        .home-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            background: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" style="stop-color:%23FFD700;stop-opacity:0.1"/><stop offset="100%" style="stop-color:%23FFD700;stop-opacity:0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(%23a)"/></svg>') no-repeat center,
+                radial-gradient(ellipse at center, rgba(255,215,0,0.1) 0%, transparent 70%);
+        }
+
+        
+        
+        
+        .home-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                url('https://i.pinimg.com/1200x/d0/0e/37/d00e37a8719650385f47f4f425b3d787.jpg') center/cover,
+                linear-gradient(135deg, rgba(15,12,41,0.9) 0%, rgba(48,43,99,0.9) 50%, rgba(36,36,62,0.9) 100%);
+            filter: blur(2px);
+            z-index: -1;
+        }
+        
+        .title {
+            font-family: 'Pirata One', cursive;
+            font-size: 5rem;
+            color: #FFD700;
+            text-shadow: 
+                3px 3px 0px #000,
+                -2px -2px 0px #000,
+                2px -2px 0px #000,
+                -2px 2px 0px #000,
+                0 0 30px rgba(255, 215, 0, 0.5),
+                0 0 60px rgba(255, 215, 0, 0.3);
+            animation: float 4s ease-in-out infinite;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .title::before {
+            content: '⚡';
+            position: absolute;
+            left: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .title::after {
+            content: '⚡';
+            position: absolute;
+            right: -80px;
+            top: 50%;
+            transform: translateY(-50%) scaleX(-1);
+            font-size: 3rem;
+            animation: pulse 2s infinite 1s;
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, #fff, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .start-btn {
+            background: linear-gradient(45deg, #FF6B35, #F7931E, #FFD700);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: glow 3s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+        
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .start-btn:hover::before {
+            left: 100%;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 107, 53, 0.6);
+        }
+        
+        /* Quiz amélioré avec design moderne */
+        .quiz-page {
+            display: none;
+            min-height: 100vh;
+            padding: 2rem;
+            background: 
+                url('https://i.pinimg.com/736x/91/66/48/916648493de8e349b01d31c1a1a1d425.jpg') center/cover,
+                linear-gradient(45deg, rgba(102,126,234,0.9) 0%, rgba(118,75,162,0.9) 100%);
+            position: relative;
+        }
+        
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 
+                0 25px 50px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: morph 10s ease-in-out infinite;
+        }
+        
+        .quiz-title {
+            font-family: 'Pirata One', cursive;
+            font-size: 3rem;
+            color: #FFD700;
+            margin-bottom: 2rem;
+            text-shadow: 3px 3px 0px #000;
+            animation: pulse 2s infinite;
+        }
+        
+        .question {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            font-weight: 300;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .answers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .answer-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .answer-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.2), transparent);
+            transition: left 0.3s;
+        }
+        
+        .answer-btn:hover::before {
+            left: 100%;
+        }
+        
+        .answer-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: #FFD700;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+        }
+        
+        /* Pages personnages ultra améliorées */
+        .character-page {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .character-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            transition: all 1s ease;
+        }
+        
+        .character-header {
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+            position: relative;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .character-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.3),
+                0 0 0 5px rgba(255,255,255,0.1),
+                0 0 0 10px rgba(255,255,255,0.05);
+            border: 5px solid rgba(255,255,255,0.3);
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .character-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,215,0,0.1), rgba(255,165,0,0.1));
+            border-radius: 50%;
+        }
+        
+        .character-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            border-radius: 50%;
+        }
+        
+        .character-name {
+            font-family: 'Pirata One', cursive;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 
+                4px 4px 0px rgba(0,0,0,0.7),
+                0 0 20px rgba(255,215,0,0.5);
+            animation: slideInLeft 1s ease-out;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .character-role {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            animation: slideInRight 1s ease-out 0.2s both;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .interaction-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        
+        .interaction-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .interaction-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .like-btn.liked {
+            background: rgba(255, 50, 50, 0.6);
+            animation: pulse 0.3s;
+        }
+        
+        .content-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            padding: 0 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .character-info, .arcs-section, .influences-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .character-info::before,
+        .arcs-section::before,
+        .influences-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 1s;
+        }
+        
+        .character-info:hover::before,
+        .arcs-section:hover::before,
+        .influences-section:hover::before {
+            left: 100%;
+        }
+        
+        .influences-section {
+            grid-column: 1 / -1;
+        }
+        
+        .section-title {
+            font-family: 'Pirata One', cursive;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #FFD700;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 30px;
+            height: 3px;
+            background: linear-gradient(90deg, #FFD700, transparent);
+            border-radius: 2px;
+        }
+        
+        .character-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .stat-item:hover::before {
+            left: 100%;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 0.8rem;
+            font-weight: 300;
+            color: white;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #FFD700;
+            font-family: 'Orbitron', monospace;
+            text-shadow: 0 0 10px rgba(255,215,0,0.3);
+        }
+        
+        .arc-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .arc-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .arc-item:hover::before {
+            left: 100%;
+        }
+        
+        .arc-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+        
+        .arc-name {
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+            font-family: 'Orbitron', monospace;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .arc-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .arc-description {
+            line-height: 1.8;
+            opacity: 0.9;
+            font-size: 1.1rem;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        /* Section influences améliorée */
+        .influences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .influence-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .influence-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .influence-card:hover::before {
+            left: 100%;
+        }
+        
+        .influence-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        .influence-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .influence-avatar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,215,0,0.1), rgba(255,165,0,0.1));
+            border-radius: 50%;
+        }
+        
+        .influence-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            border-radius: 50%;
+        }
+        
+        .influence-name {
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #FFD700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .influence-role {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+            font-style: italic;
+            color: white;
+        }
+        
+        .influence-impact {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        /* Système de commentaires amélioré */
+        .comments-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .comments-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .comment-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .comment-input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .comment-input:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 20px rgba(255,215,0,0.3);
+        }
+        
+        .comment-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .comment-submit {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+        }
+        
+        .comment-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        }
+        
+        .comment-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .comment-item:hover {
+            transform: translateX(10px);
+            border-color: rgba(255,215,0,0.3);
+        }
+        
+        .comment-author {
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comment-text {
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+        
+        .comment-time {
+            font-size: 0.8rem;
+            opacity: 0.6;
+            color: white;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        /* Thèmes de couleurs ultra améliorés avec backgrounds */
+        .luffy { 
+            background: 
+                url('https://i.pinimg.com/736x/c2/2b/e3/c22be34044364b843b700d1a715875dc.jpg') center/cover,
+                linear-gradient(135deg, rgba(255, 107, 107, 0.9) 0%, rgba(255, 142, 142, 0.9) 50%, rgba(255, 179, 186, 0.9) 100%);
+            color: white; 
+        }
+        .zoro { 
+            background: 
+                url('https://i.pinimg.com/736x/c9/83/51/c983518050f522fd6dc4df135c8266ec.jpg') center/cover,
+                linear-gradient(135deg, rgba(78, 205, 196, 0.9) 0%, rgba(68, 160, 141, 0.9) 50%, rgba(118, 182, 165, 0.9) 100%);
+            color: white; 
+        }
+        .nami { 
+            background: 
+                url('https://i.pinimg.com/1200x/95/7f/54/957f54e3955903a7a030e6aff9380fb6.jpg') center/cover,
+                linear-gradient(135deg, rgba(255, 167, 38, 0.9) 0%, rgba(251, 140, 0, 0.9) 50%, rgba(255, 183, 77, 0.9) 100%);
+            color: white; 
+        }
+        .usopp { 
+            background: 
+                url('https://i.pinimg.com/1200x/9f/c4/75/9fc475a8dad41e5eb64f54e8b0911cc9.jpg') center/cover,
+                linear-gradient(135deg, rgba(139, 195, 74, 0.9) 0%, rgba(104, 159, 56, 0.9) 50%, rgba(174, 213, 129, 0.9) 100%);
+            color: white; 
+        }
+        .sanji { 
+            background: 
+                url('https://i.pinimg.com/736x/f9/a1/1f/f9a11fbfb13b562f0f9f606987691228.jpg') center/cover,
+                linear-gradient(135deg, rgba(255, 213, 79, 0.9) 0%, rgba(245, 127, 23, 0.9) 50%, rgba(255, 241, 118, 0.9) 100%);
+            color: white; 
+        }
+        .chopper { 
+            background: 
+                url('https://i.pinimg.com/1200x/01/75/76/017576a99ed9225c04b6908b5bdd0610.jpg') center/cover,
+                linear-gradient(135deg, rgba(248, 187, 217, 0.9) 0%, rgba(225, 190, 231, 0.9) 50%, rgba(248, 187, 217, 0.9) 100%);
+            color: white; 
+        }
+        .robin { 
+            background: 
+                url('https://i.pinimg.com/736x/17/94/20/179420b5580b2e56120dbaeb461a5e02.jpg') center/cover,
+                linear-gradient(135deg, rgba(156, 39, 176, 0.9) 0%, rgba(103, 58, 183, 0.9) 50%, rgba(186, 104, 200, 0.9) 100%);
+            color: white; 
+        }
+        .franky { 
+            background: 
+                url('https://i.pinimg.com/1200x/37/eb/51/37eb51909e6cc675e2bf718fcee18ea4.jpg') center/cover,
+                linear-gradient(135deg, rgba(66, 165, 245, 0.9) 0%, rgba(30, 136, 229, 0.9) 50%, rgba(100, 181, 246, 0.9) 100%);
+            color: white; 
+        }
+        .brook { 
+            background: 
+                url('https://i.pinimg.com/1200x/3d/26/ac/3d26ac136ef14674e50b164b32191b7b.jpg') center/cover,
+                linear-gradient(135deg, rgba(55, 71, 79, 0.9) 0%, rgba(38, 50, 56, 0.9) 50%, rgba(84, 110, 122, 0.9) 100%);
+            color: white; 
+        }
+        .jinbe { 
+            background: 
+                url('https://i.pinimg.com/1200x/62/81/ce/6281ce1a0f4329cbbbc5ac21553eff93.jpg') center/cover,
+                linear-gradient(135deg, rgba(63, 81, 181, 0.9) 0%, rgba(48, 63, 159, 0.9) 50%, rgba(121, 134, 203, 0.9) 100%);
+            color: white; 
+        }
+        
+        /* Responsive design amélioré */
+        @media (max-width: 768px) {
+            .title { 
+                font-size: 3rem; 
+            }
+            .title::before, .title::after {
+                display: none;
+            }
+            .content-grid { 
+                grid-template-columns: 1fr; 
+                gap: 2rem; 
+                padding: 0 1rem;
+            }
+            .character-stats { 
+                grid-template-columns: 1fr; 
+            }
+            .quiz-container {
+                padding: 2rem 1rem;
+                margin: 1rem;
+            }
+            .answers {
+                grid-template-columns: 1fr;
+            }
+            .influences-grid {
+                grid-template-columns: 1fr;
+            }
+            .interaction-bar {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            .comment-form {
+                flex-direction: column;
+            }
+            .character-name {
+                font-size: 2.5rem;
+            }
+            .back-btn {
+                top: 1rem;
+                left: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        /* Loader amélioré */
+        .loader {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            display: none;
+        }
+        
+        .loader-ring {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 215, 0, 0.3);
+            border-top: 4px solid #FFD700;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Notifications toast améliorées */
+        .toast {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(15px);
+            z-index: 9999;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.error {
+            background: rgba(244, 67, 54, 0.9);
+        }
+        
+        /* Effets de particules avancés */
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(calc(100vh + 50px)) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes heartFloat {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-100px) scale(0.5); }
+        }
+        
+        /* Effets de survol globaux */
+        .character-page *:hover {
+            transition: all 0.3s ease;
+        }
+        
+        /* Animation de chargement de page */
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        
+        .page-transition.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .transition-text {
+            font-family: 'Pirata One', cursive;
+            font-size: 3rem;
+            color: #FFD700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: pulse 1s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particules de fond -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Étoiles animées -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Transition de page -->
+    <div class="page-transition" id="pageTransition">
+        <div class="transition-text">Chargement...</div>
+    </div>
+    
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-ring"></div>
+    </div>
+    
+    <!-- Page d'accueil -->
+    <div id="home" class="home-page">
+        <div class="home-background"></div>
+        <h1 class="title">ONE PIECE</h1>
+        <p class="subtitle">Découvrez quel membre de l'équipage de Luffy vous ressemble le plus !</p>
+        <button class="start-btn" onclick="startQuiz()">⚓ Commencer l'Aventure ⚓</button>
+    </div>
+    
+    <!-- Quiz -->
+    <div id="quiz" class="quiz-page">
+        <div class="quiz-container">
+            <h2 class="quiz-title">🏴‍☠️ Quiz des Chapeaux de Paille 🏴‍☠️</h2>
+            <div id="quiz-content"></div>
+        </div>
+    </div>
+    
+    <!-- Pages des personnages -->
+    <div id="character-page" class="character-page">
+        <div class="character-background" id="characterBackground"></div>
+        <button class="back-btn" onclick="goHome()">🏴‍☠️ Retour à l'accueil</button>
+        
+        <div class="character-header">
+            <div class="character-image" id="char-image">🏴‍☠️</div>
+            <h1 class="character-name" id="char-name"></h1>
+            <p class="character-role" id="char-role"></p>
+            
+            <div class="interaction-bar">
+                <button class="interaction-btn like-btn" onclick="toggleLike()">
+                    ❤️ <span id="like-count">0</span> J'aime
+                </button>
+                <button class="interaction-btn" onclick="scrollToComments()">
+                    💬 Commentaires
+                </button>
+                <button class="interaction-btn" onclick="shareCharacter()">
+                    📤 Partager
+                </button>
+            </div>
+        </div>
+        
+        <div class="content-grid">
+            <div class="character-info">
+                <h3 class="section-title">📊 Informations</h3>
+                <div class="character-stats" id="char-stats"></div>
+                <div id="char-description"></div>
+            </div>
+            
+            <div class="arcs-section">
+                <h3 class="section-title">📚 Arcs Importants</h3>
+                <div id="char-arcs"></div>
+            </div>
+        </div>
+        
+        <div class="influences-section">
+            <h3 class="section-title">👥 Personnages Influents</h3>
+            <p style="opacity: 0.8; margin-bottom: 2rem;">Les personnes qui ont marqué et façonné ce personnage</p>
+            <div class="influences-grid" id="char-influences"></div>
+        </div>
+        
+        <div class="comments-section">
+            <div class="comments-container">
+                <h3 class="section-title">💬 Commentaires des fans</h3>
+                <div class="comment-form">
+                    <input type="text" class="comment-input" id="comment-input" 
+                           placeholder="Partagez votre avis sur ce personnage...">
+                    <button class="comment-submit" onclick="addComment()">🚀 Publier</button>
+                </div>
+                <div id="comments-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Images des personnages (utilisation d'images plus accessibles)
+        const characterImages = {
+            luffy: 'https://i.pinimg.com/736x/be/3d/48/be3d48465dd75fb273e6ddec83a6a615.jpg',
+            zoro: 'https://i.pinimg.com/736x/4f/81/f9/4f81f959f4e2caa62b26afaa0c49e212.jpg',
+            nami: 'https://i.pinimg.com/1200x/80/84/66/80846680819c8cfaf2eaddf1868f7d20.jpg',
+            usopp: 'https://i.pinimg.com/736x/58/db/50/58db50808ddb2e22d87658821f06ed7c.jpg',
+            sanji: 'https://i.pinimg.com/1200x/f5/93/9c/f5939c3126b8bcafbfbb5ed72f487bf4.jpg',
+            chopper: 'https://i.pinimg.com/736x/81/40/7f/81407f7f8eea448848f3a4023866a1d5.jpg',
+            robin: 'https://i.pinimg.com/1200x/29/5d/1a/295d1a4093d6a6f5667f81441ccd82d5.jpg',
+            franky: 'https://i.pinimg.com/1200x/b1/2a/bb/b12abb89b18e4fbcc5f745d02dc98f5d.jpg',
+            brook: 'https://i.pinimg.com/1200x/a8/4d/b0/a84db02b5c529c5d17a26138f1bbc275.jpg',
+            jinbe: 'https://i.pinimg.com/736x/2c/ea/11/2cea11fdfcdf4a2fc32fca9a75a75678.jpg'
+        };
+        
+        // Images des influences (utilisation d'images thématiques)
+        const influenceImages = {
+            'Shanks': 'https://i.pinimg.com/1200x/f4/36/ae/f436aea280e4b5e48e111661b3b876ca.jpg',
+            'Portgas D. Ace': 'https://i.pinimg.com/736x/d6/dc/d0/d6dcd0cb9dfbbfa94391ca034288d890.jpg',
+            'Monkey D. Garp': 'https://i.pinimg.com/736x/cd/1c/0e/cd1c0ed4e8515436aa2b004fd7e276d5.jpg',
+            'Silvers Rayleigh': 'https://i.pinimg.com/736x/55/5e/c2/555ec235c2ab20441a0b48756d39cf1e.jpg',
+            'Kuina': 'https://i.pinimg.com/1200x/94/05/b7/9405b76dda67944dcb6de3f67412aa6f.jpg',
+            'Dracule Mihawk': 'https://i.pinimg.com/1200x/8f/b3/7a/8fb37a52d172f576ff727c665bf71aec.jpg',
+            'Bell-mère': 'https://i.pinimg.com/736x/92/89/e5/9289e5d42cac20daf3ace30bbcb01cdc.jpg',
+            'Arlong': 'https://i.pinimg.com/1200x/ed/f8/ea/edf8eac88f18711ad7112e89e30c35cc.jpg',
+            'Zeus': 'https://i.pinimg.com/1200x/a9/d7/78/a9d77878bcc617fd21c85f0c64b3102b.jpg',
+            'Nojiko': 'https://i.pinimg.com/736x/e9/74/2c/e9742cc43289e76bae862f6ebe88340f.jpg',
+            'Koushirou': 'https://i.pinimg.com/1200x/7a/b5/a5/7ab5a5fc2334845c10731367958cf68b.jpg'
+        };
+        
+        // Données complètes des personnages avec images
+        const characters = {
+            luffy: {
+                name: "Monkey D. Luffy",
+                role: "Capitaine • Futur Roi des Pirates",
+                theme: "luffy",
+                emoji: "🍖",
+                image: characterImages.luffy,
+                stats: {
+                    "Prime": "3,000,000,000 ₿",
+                    "Fruit du Démon": "Gomu Gomu no Mi (Nika)",
+                    "Technique": "Gear 5 - Forme Nika",
+                    "Rêve": "Roi des Pirates"
+                },
+                description: "Monkey D. Luffy est le capitaine optimiste et déterminé des Chapeaux de Paille. Possesseur du fruit du Gomu Gomu no Mi (révélé être le Hito Hito no Mi, modèle Nika), il peut étirer son corps comme du caoutchouc et se transformer en Guerrier de la Libération. Son rêve est de devenir le Roi des Pirates et de trouver le One Piece.",
+                arcs: [
+                    {
+                        name: "Romance Dawn",
+                        icon: "🌅",
+                        description: "Le début de l'aventure de Luffy, où il rencontre Zoro et forme son équipage pour réaliser son rêve."
+                    },
+                    {
+                        name: "Marineford",
+                        icon: "⚔️",
+                        description: "Luffy tente désespérément de sauver son frère Ace dans une guerre épique contre la Marine."
+                    },
+                    {
+                        name: "Whole Cake Island",
+                        icon: "🍰",
+                        description: "Luffy affronte Big Mom pour sauver Sanji et découvre de nouveaux pouvoirs avec le Gear 4."
+                    },
+                    {
+                        name: "Wano",
+                        icon: "🏯",
+                        description: "L'éveil du Gear 5 et la bataille finale contre Kaido pour libérer le pays de Wano."
+                    }
+                ],
+                influences: [
+                    {
+                        name: "Shanks",
+                        role: "Mentor & Modèle",
+                        emoji: "🔴",
+                        image: influenceImages['Shanks'],
+                        impact: "Lui a donné son chapeau de paille et l'a inspiré à devenir pirate. Son sacrifice pour Luffy a forgé sa détermination."
+                    },
+                    {
+                        name: "Portgas D. Ace",
+                        role: "Frère adoptif",
+                        emoji: "🔥",
+                        image: influenceImages['Portgas D. Ace'],
+                        impact: "Son frère qui lui a appris la loyauté familiale. Sa mort a marqué la fin de l'innocence de Luffy."
+                    },
+                    {
+                        name: "Monkey D. Garp",
+                        role: "Grand-père",
+                        emoji: "👊",
+                        image: influenceImages['Monkey D. Garp'],
+                        impact: "L'a entraîné durement dans son enfance, lui donnant sa force physique et sa résistance légendaires."
+                    },
+                    {
+                        name: "Silvers Rayleigh",
+                        role: "Maître Haki",
+                        emoji: "⚡",
+                        image: influenceImages['Silvers Rayleigh'],
+                        impact: "Lui a enseigné les bases du Haki pendant les 2 ans d'entraînement, crucial pour sa progression."
+                    }
+                ]
+            },
+            zoro: {
+                name: "Roronoa Zoro",
+                role: "Épéiste • Vice-Capitaine de facto",
+                theme: "zoro",
+                emoji: "⚔️",
+                image: characterImages.zoro,
+                stats: {
+                    "Prime": "1,111,000,000 ₿",
+                    "Style": "Santoryu (3 sabres)",
+                    "Épées": "Wado, Sandai, Enma",
+                    "Rêve": "Meilleur épéiste du monde"
+                },
+                description: "Roronoa Zoro est le bras droit de Luffy et maître du légendaire style à trois sabres (Santoryu). Ancien chasseur de primes, il rêve de devenir le meilleur épéiste du monde pour honorer la promesse faite à son amie d'enfance. Sa loyauté envers Luffy est absolue.",
+                arcs: [
+                    {
+                        name: "Baratie",
+                        icon: "🍽️",
+                        description: "Zoro affronte Dracule Mihawk et réalise l'immense écart qui le sépare du plus grand épéiste."
+                    },
+                    {
+                        name: "Thriller Bark",
+                        icon: "👻",
+                        description: "Zoro fait le sacrifice ultime en absorbant toute la douleur de Luffy face à Kuma."
+                    },
+                    {
+                        name: "Wano",
+                        icon: "🏯",
+                        description: "Zoro maîtrise l'Enma et blesse Kaido, se rapprochant de son rêve de grandeur."
+                    }
+                ],
+                influences: [
+                    {
+                        name: "Kuina",
+                        role: "Amie d'enfance & Rivale",
+                        emoji: "⚔️",
+                        image: influenceImages['Kuina'],
+                        impact: "Sa promesse de devenir le plus fort épéiste est née de leur rivalité et de sa mort tragique."
+                    },
+                    {
+                        name: "Koushirou",
+                        role: "Maître d'épée",
+                        emoji: "🏛️",
+                        image: null,
+                        impact: "Lui a enseigné les fondamentaux du sabre et lui a donné Wado Ichimonji."
+                    },
+                    {
+                        name: "Dracule Mihawk",
+                        role: "Rival ultime",
+                        emoji: "🦅",
+                        image: influenceImages['Dracule Mihawk'],
+                        impact: "Son objectif final et celui qui lui a montré le niveau à atteindre lors de leur premier duel."
+                    },
+                    {
+                        name: "Monkey D. Luffy",
+                        role: "Capitaine & Ami",
+                        emoji: "👑",
+                        image: characterImages.luffy,
+                        impact: "Celui pour qui il a renoncé à sa fierté et accepté de suivre pour réaliser leurs rêves communs."
+                    }
+                ]
+            },
+            // Ajout des autres personnages avec le même niveau de détail...
+            nami: {
+                name: "Nami",
+                role: "Navigatrice • Voleuse de Chats",
+                theme: "nami",
+                emoji: "🍊",
+                image: characterImages.nami,
+                stats: {
+                    "Prime": "366,000,000 ₿",
+                    "Arme": "Clima-Tact Zeus",
+                    "Spécialité": "Météorologie & Navigation",
+                    "Rêve": "Carte complète du monde"
+                },
+                description: "Nami est la navigatrice experte et trésorière des Chapeaux de Paille. Ancienne voleuse, elle contrôle la météo avec son Clima-Tact perfectionné. Son rêve est de dessiner une carte complète du monde entier.",
+                arcs: [
+                    {
+                        name: "Arlong Park",
+                        icon: "🦈",
+                        description: "L'histoire tragique de Nami avec Arlong et sa libération grâce à la détermination de Luffy."
+                    },
+                    {
+                        name: "Enies Lobby",
+                        icon: "⚖️",
+                        description: "Nami perfectionne son Clima-Tact et montre sa détermination à sauver Robin."
+                    },
+                    {
+                        name: "Whole Cake Island",
+                        icon: "🍰",
+                        description: "Nami dompte Zeus et prouve son courage face aux Yonko."
+                    }
+                ],
+                influences: [
+                    {
+                        name: "Bell-mère",
+                        role: "Mère adoptive",
+                        emoji: "🌸",
+                        image: influenceImages['Bell-mère'],
+                        impact: "Lui a donné l'amour maternel et l'a inspirée à valoriser la famille avant l'argent."
+                    },
+                    {
+                        name: "Arlong",
+                        role: "Oppresseur",
+                        emoji: "🦈",
+                        image: influenceImages['Arlong'],
+                        impact: "L'a forcée à développer ses compétences de navigation et sa ruse pour survivre."
+                    },
+                    {
+                        name: "Nojiko",
+                        role: "Sœur adoptive",
+                        emoji: "💙",
+                        image: null,
+                        impact: "Son soutien constant et celle qui garde ses souvenirs de Cocoyasi vivants."
+                    },
+                    {
+                        name: "Zeus",
+                        role: "Partenaire de combat",
+                        emoji: "⛈️",
+                        image: influenceImages['Zeus'],
+                        impact: "Nuage homie qui a révolutionné ses capacités de combat météorologique."
+                    }
+                ]
+            }
+            // Les autres personnages suivraient le même modèle...
+        };
+        
+        // Questions du quiz étendues
+        const quizQuestions = [
+            {
+                question: "🏴‍☠️ Quelle est votre approche face à un défi difficile ?",
+                answers: [
+                    { text: "Je fonce tête baissée avec une détermination de fer !", points: { luffy: 3, zoro: 2 } },
+                    { text: "J'analyse soigneusement et trouve la stratégie optimale", points: { nami: 3, robin: 2 } },
+                    { text: "Je préfère éviter le conflit et trouver une solution pacifique", points: { chopper: 3, brook: 2 } },
+                    { text: "J'aide mes proches tout en restant en soutien", points: { jinbe: 3, usopp: 2 } }
+                ]
+            },
+            {
+                question: "⚓ Quel est votre rôle préféré dans une équipe ?",
+                answers: [
+                    { text: "Le leader charismatique qui inspire et motive", points: { luffy: 3, zoro: 1 } },
+                    { text: "Le stratège intelligent qui planifie chaque action", points: { nami: 3, robin: 2 } },
+                    { text: "Le support dévoué qui aide discrètement", points: { chopper: 3, brook: 2 } },
+                    { text: "Le créatif qui invente des solutions originales", points: { usopp: 3, franky: 3 } }
+                ]
+            },
+            {
+                question: "💎 Qu'est-ce qui vous motive le plus dans la vie ?",
+                answers: [
+                    { text: "La liberté totale et l'aventure sans limites", points: { luffy: 3, brook: 2 } },
+                    { text: "Protéger mes proches à tout prix", points: { zoro: 3, jinbe: 2, sanji: 2 } },
+                    { text: "La connaissance et les découvertes", points: { robin: 3, chopper: 2 } },
+                    { text: "La richesse et la sécurité financière", points: { nami: 3, usopp: 1 } }
+                ]
+            },
+            {
+                question: "😱 Comment gérez-vous vos peurs ?",
+                answers: [
+                    { text: "Quelle peur ? Je n'ai peur de rien du tout !", points: { luffy: 3, zoro: 2 } },
+                    { text: "Je les affronte avec courage quand nécessaire", points: { sanji: 3, jinbe: 2 } },
+                    { text: "J'essaie de les surmonter progressivement", points: { usopp: 3, chopper: 2 } },
+                    { text: "Je les cache derrière mon humour", points: { brook: 3, franky: 1 } }
+                ]
+            },
+            {
+                question: "🍽️ Quel type de nourriture vous fait le plus plaisir ?",
+                answers: [
+                    { text: "De la viande grillée, beaucoup de viande !", points: { luffy: 3, zoro: 1 } },
+                    { text: "Des plats raffinés et parfaitement cuisinés", points: { sanji: 3, robin: 2 } },
+                    { text: "Des sucreries et desserts réconfortants", points: { chopper: 3, brook: 1 } },
+                    { text: "Tout ce qui ne coûte pas cher !", points: { nami: 2, usopp: 3 } }
+                ]
+            },
+            {
+                question: "⭐ Quelle est votre plus grande qualité ?",
+                answers: [
+                    { text: "Ma détermination absolument inébranlable", points: { luffy: 3, zoro: 2 } },
+                    { text: "Mon intelligence et ma ruse naturelle", points: { nami: 3, robin: 2 } },
+                    { text: "Ma loyauté indéfectible envers mes amis", points: { zoro: 3, jinbe: 3 } },
+                    { text: "Ma créativité et mon esprit inventif", points: { usopp: 3, franky: 3 } }
+                ]
+            },
+            {
+                question: "🌟 Comment voulez-vous être reconnu ?",
+                answers: [
+                    { text: "Comme une légende qui a changé le monde", points: { luffy: 3, brook: 2 } },
+                    { text: "Comme le meilleur dans mon domaine", points: { zoro: 3, sanji: 2 } },
+                    { text: "Comme quelqu'un d'intelligent et fiable", points: { nami: 3, robin: 3 } },
+                    { text: "Comme un héros qui protège les innocents", points: { usopp: 2, jinbe: 3, chopper: 2 } }
+                ]
+            }
+        ];
+        
+        // Variables globales
+        let currentQuestion = 0;
+        let scores = {};
+        let currentCharacter = null;
+        let comments = JSON.parse(localStorage.getItem('onepieceComments')) || {};
+        let likes = JSON.parse(localStorage.getItem('onepieceLikes')) || {};
+        
+        // Initialiser les scores
+        Object.keys(characters).forEach(char => scores[char] = 0);
+        
+        // Créer les particules de fond
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Créer les étoiles animées
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (2 + Math.random() * 2) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        function showPageTransition(text = "Chargement...") {
+            const transition = document.getElementById('pageTransition');
+            const transitionText = document.querySelector('.transition-text');
+            transitionText.textContent = text;
+            transition.classList.add('active');
+            
+            setTimeout(() => {
+                transition.classList.remove('active');
+            }, 1000);
+        }
+        
+        function showLoader() {
+            document.getElementById('loader').style.display = 'block';
+        }
+        
+        function hideLoader() {
+            document.getElementById('loader').style.display = 'none';
+        }
+        
+        function showToast(message, isError = false) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${isError ? 'error' : ''}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 100);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 3000);
+        }
+        
+        function startQuiz() {
+            showPageTransition("Préparation du quiz...");
+            showLoader();
+            setTimeout(() => {
+                document.getElementById('home').style.display = 'none';
+                document.getElementById('quiz').style.display = 'block';
+                currentQuestion = 0;
+                scores = {};
+                Object.keys(characters).forEach(char => scores[char] = 0);
+                hideLoader();
+                showQuestion();
+            }, 1000);
+        }
+        
+        function showQuestion() {
+            const quizContent = document.getElementById('quiz-content');
+            const question = quizQuestions[currentQuestion];
+            
+            quizContent.innerHTML = `
+                <div class="fade-in">
+                    <p class="question">${question.question}</p>
+                    <div class="answers">
+                        ${question.answers.map((answer, index) => 
+                            `<button class="answer-btn" onclick="selectAnswer(${index})">${answer.text}</button>`
+                        ).join('')}
+                    </div>
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2rem;">
+                        <div style="flex: 1; height: 6px; background: rgba(255,255,255,0.2); border-radius: 3px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">
+                            <div style="width: ${((currentQuestion + 1) / quizQuestions.length) * 100}%; height: 100%; background: linear-gradient(90deg, #FFD700, #FFA500, #FF6B35); transition: width 0.8s ease; box-shadow: 0 0 10px rgba(255,215,0,0.5);"></div>
+                        </div>
+                        <p style="color: rgba(255,255,255,0.9); min-width: 120px; font-weight: bold;">Question ${currentQuestion + 1}/${quizQuestions.length}</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function selectAnswer(answerIndex) {
+            const question = quizQuestions[currentQuestion];
+            const selectedAnswer = question.answers[answerIndex];
+            
+            // Animation de sélection spectaculaire
+            const selectedBtn = document.querySelectorAll('.answer-btn')[answerIndex];
+            selectedBtn.style.background = 'linear-gradient(45deg, rgba(255, 215, 0, 0.8), rgba(255, 165, 0, 0.6))';
+            selectedBtn.style.transform = 'scale(0.95)';
+            selectedBtn.style.boxShadow = '0 0 30px rgba(255,215,0,0.8), inset 0 0 20px rgba(255,215,0,0.3)';
+            
+            // Effet de particules sur le bouton sélectionné
+            createSelectionParticles(selectedBtn);
+            
+            // Ajouter les points
+            Object.keys(selectedAnswer.points).forEach(char => {
+                scores[char] += selectedAnswer.points[char];
+            });
+            
+            currentQuestion++;
+            
+            if (currentQuestion < quizQuestions.length) {
+                setTimeout(showQuestion, 800);
+            } else {
+                setTimeout(showResult, 1200);
+            }
+        }
+        
+        function createSelectionParticles(button) {
+            const rect = button.getBoundingClientRect();
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = (rect.left + rect.width/2) + 'px';
+                particle.style.top = (rect.top + rect.height/2) + 'px';
+                particle.style.width = '6px';
+                particle.style.height = '6px';
+                particle.style.background = 'radial-gradient(circle, #FFD700, transparent)';
+                particle.style.borderRadius = '50%';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '9999';
+                
+                const angle = (i / 12) * Math.PI * 2;
+                const velocity = 100 + Math.random() * 50;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                particle.style.animation = `particleExplosion 1s ease-out forwards`;
+                particle.style.setProperty('--vx', vx + 'px');
+                particle.style.setProperty('--vy', vy + 'px');
+                
+                document.body.appendChild(particle);
+                setTimeout(() => document.body.removeChild(particle), 1000);
+            }
+        }
+        
+        // Animation des particules d'explosion
+        const particleStyle = document.createElement('style');
+        particleStyle.textContent = `
+            @keyframes particleExplosion {
+                0% { 
+                    opacity: 1; 
+                    transform: translate(0, 0) scale(1); 
+                }
+                100% { 
+                    opacity: 0; 
+                    transform: translate(var(--vx), var(--vy)) scale(0); 
+                }
+            }
+        `;
+        document.head.appendChild(particleStyle);
+        
+        function showResult() {
+            showPageTransition("Analyse de votre personnalité...");
+            showLoader();
+            
+            // Trouver le personnage avec le plus de points
+            let maxScore = 0;
+            let resultCharacter = 'luffy';
+            
+            Object.keys(scores).forEach(char => {
+                if (scores[char] > maxScore) {
+                    maxScore = scores[char];
+                    resultCharacter = char;
+                }
+            });
+            
+            setTimeout(() => {
+                hideLoader();
+                showCharacterPage(resultCharacter);
+                showToast(`🎉 Vous êtes ${characters[resultCharacter].name} ! 🎉`);
+            }, 1500);
+        }
+        
+        function showCharacterPage(characterKey) {
+            const character = characters[characterKey];
+            const page = document.getElementById('character-page');
+            currentCharacter = characterKey;
+            
+            // Cacher les autres pages
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('quiz').style.display = 'none';
+            
+            // Appliquer le thème et l'arrière-plan
+            page.className = `character-page ${character.theme}`;
+            page.style.display = 'block';
+            
+            // Remplir les informations avec images améliorées
+            const charImage = document.getElementById('char-image');
+            if (character.image) {
+                // Créer un élément img pour un meilleur contrôle
+                const img = document.createElement('img');
+                img.src = character.image;
+                img.alt = character.name;
+                img.onerror = function() {
+                    // Fallback si l'image ne charge pas
+                    charImage.innerHTML = character.emoji;
+                    charImage.style.backgroundImage = 'none';
+                };
+                img.onload = function() {
+                    charImage.innerHTML = '';
+                    charImage.appendChild(img);
+                };
+                // Set background aussi au cas où
+                charImage.style.backgroundImage = `url(${character.image})`;
+            } else {
+                charImage.style.backgroundImage = 'none';
+                charImage.innerHTML = character.emoji;
+            }
+            
+            document.getElementById('char-name').textContent = character.name;
+            document.getElementById('char-role').textContent = character.role;
+            
+            // Stats avec animations staggered
+            const statsContainer = document.getElementById('char-stats');
+            statsContainer.innerHTML = Object.keys(character.stats).map((key, index) => 
+                `<div class="stat-item" style="animation: fadeInUp 0.8s ease-out ${index * 0.15}s both;">
+                    <div class="stat-label">${key}</div>
+                    <div class="stat-value">${character.stats[key]}</div>
+                </div>`
+            ).join('');
+            
+            // Description avec effet de typewriter
+            const descContainer = document.getElementById('char-description');
+            descContainer.innerHTML = `<p style="line-height: 1.8; margin-top: 1.5rem; font-size: 1.1rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">${character.description}</p>`;
+            
+            // Arcs avec icônes et animations
+            const arcsContainer = document.getElementById('char-arcs');
+            arcsContainer.innerHTML = character.arcs.map((arc, index) => 
+                `<div class="arc-item" onclick="expandArc(this)" style="animation: slideInRight 0.8s ease-out ${index * 0.2}s both;">
+                    <div class="arc-name">
+                        <div class="arc-icon">${arc.icon}</div>
+                        ${arc.name}
+                    </div>
+                    <div class="arc-description">${arc.description}</div>
+                </div>`
+            ).join('');
+            
+            // Influences avec images réelles et gestion d'erreur
+            const influencesContainer = document.getElementById('char-influences');
+            influencesContainer.innerHTML = character.influences.map((influence, index) => {
+                return `<div class="influence-card" style="animation: fadeInUp 0.8s ease-out ${index * 0.15 + 0.4}s both;">
+                    <div class="influence-avatar" data-name="${influence.name}" data-emoji="${influence.emoji}">
+                        ${influence.emoji}
+                    </div>
+                    <div class="influence-name">${influence.name}</div>
+                    <div class="influence-role">${influence.role}</div>
+                    <div class="influence-impact">${influence.impact}</div>
+                </div>`;
+            }).join('');
+            
+            // Charger les images d'influence après création du DOM
+            setTimeout(() => {
+                character.influences.forEach((influence, index) => {
+                    const avatar = document.querySelector(`[data-name="${influence.name}"]`);
+                    if (avatar && influenceImages[influence.name]) {
+                        const img = document.createElement('img');
+                        img.src = influenceImages[influence.name];
+                        img.alt = influence.name;
+                        img.onerror = function() {
+                            // Garder l'emoji si l'image ne charge pas
+                            avatar.innerHTML = influence.emoji;
+                        };
+                        img.onload = function() {
+                            avatar.innerHTML = '';
+                            avatar.appendChild(img);
+                        };
+                        // Set background aussi
+                        avatar.style.backgroundImage = `url(${influenceImages[influence.name]})`;
+                    }
+                });
+            }, 100);
+            
+            // Charger les likes et commentaires
+            updateLikeCount();
+            loadComments();
+            
+            // Scroll en haut avec animation fluide
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function expandArc(element) {
+            const allArcs = document.querySelectorAll('.arc-item');
+            const isExpanded = element.style.transform === 'scale(1.05)';
+            
+            // Réinitialiser tous les arcs
+            allArcs.forEach(arc => {
+                arc.style.transform = 'scale(1)';
+                arc.style.zIndex = '1';
+                arc.style.boxShadow = '0 15px 35px rgba(0,0,0,0.4)';
+            });
+            
+            if (!isExpanded) {
+                element.style.transform = 'scale(1.05)';
+                element.style.zIndex = '10';
+                element.style.boxShadow = '0 30px 60px rgba(0,0,0,0.6), 0 0 40px rgba(255,215,0,0.3)';
+                
+                // Effet de pulsation
+                element.style.animation = 'pulse 0.5s ease-out';
+                setTimeout(() => {
+                    element.style.animation = '';
+                }, 500);
+            }
+        }
+        
+        function toggleLike() {
+            if (!currentCharacter) return;
+            
+            const likeBtn = document.querySelector('.like-btn');
+            const isLiked = likes[currentCharacter] || false;
+            
+            likes[currentCharacter] = !isLiked;
+            localStorage.setItem('onepieceLikes', JSON.stringify(likes));
+            
+            if (likes[currentCharacter]) {
+                likeBtn.classList.add('liked');
+                showToast(`❤️ Vous aimez ${characters[currentCharacter].name} !`);
+                
+                // Animation de coeurs spectaculaire
+                createHeartAnimation(likeBtn);
+                createHeartExplosion();
+            } else {
+                likeBtn.classList.remove('liked');
+                showToast(`💔 Vous n'aimez plus ${characters[currentCharacter].name}`);
+            }
+            
+            updateLikeCount();
+        }
+        
+        function createHeartAnimation(button) {
+            const rect = button.getBoundingClientRect();
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = ['❤️', '💖', '💕', '💗'][Math.floor(Math.random() * 4)];
+                heart.style.position = 'fixed';
+                heart.style.left = (rect.left + Math.random() * rect.width) + 'px';
+                heart.style.top = rect.top + 'px';
+                heart.style.fontSize = (1 + Math.random()) + 'rem';
+                heart.style.zIndex = '9999';
+                heart.style.pointerEvents = 'none';
+                heart.style.animation = `heartFloat ${2 + Math.random()}s ease-out forwards`;
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => document.body.removeChild(heart), 3000);
+            }
+        }
+        
+        function createHeartExplosion() {
+            // Créer un effet de coeurs qui explosent depuis le centre de l'écran
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+                heart.style.fontSize = '2rem';
+                heart.style.zIndex = '9999';
+                heart.style.pointerEvents = 'none';
+                
+                const angle = (i / 20) * Math.PI * 2;
+                const distance = 200 + Math.random() * 300;
+                const endX = centerX + Math.cos(angle) * distance;
+                const endY = centerY + Math.sin(angle) * distance;
+                
+                heart.style.setProperty('--endX', endX + 'px');
+                heart.style.setProperty('--endY', endY + 'px');
+                heart.style.animation = 'heartExplosion 2s ease-out forwards';
+                
+                document.body.appendChild(heart);
+                setTimeout(() => document.body.removeChild(heart), 2000);
+            }
+        }
+        
+        // Animation d'explosion de coeurs
+        const heartExplosionStyle = document.createElement('style');
+        heartExplosionStyle.textContent = `
+            @keyframes heartExplosion {
+                0% { 
+                    opacity: 1; 
+                    transform: translate(-50%, -50%) scale(0); 
+                }
+                50% { 
+                    opacity: 1; 
+                    transform: translate(-50%, -50%) scale(1); 
+                }
+                100% { 
+                    opacity: 0; 
+                    transform: translate(calc(var(--endX) - 50%), calc(var(--endY) - 50%)) scale(0.3); 
+                }
+            }
+        `;
+        document.head.appendChild(heartExplosionStyle);
+        
+        function updateLikeCount() {
+            if (!currentCharacter) return;
+            
+            const likeCount = likes[currentCharacter] ? 1 : 0;
+            const totalLikes = Math.floor(Math.random() * 2000) + likeCount + 150; // Simulation réaliste
+            
+            document.getElementById('like-count').textContent = totalLikes.toLocaleString();
+            
+            const likeBtn = document.querySelector('.like-btn');
+            if (likes[currentCharacter]) {
+                likeBtn.classList.add('liked');
+            } else {
+                likeBtn.classList.remove('liked');
+            }
+        }
+        
+        function scrollToComments() {
+            document.querySelector('.comments-section').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // Animation d'attention sur la section commentaires
+            const commentsSection = document.querySelector('.comments-container');
+            commentsSection.style.animation = 'pulse 0.8s ease-out';
+            setTimeout(() => {
+                commentsSection.style.animation = '';
+            }, 800);
+        }
+        
+        function shareCharacter() {
+            if (!currentCharacter) return;
+            
+            const character = characters[currentCharacter];
+            const url = window.location.href;
+            const text = `Je suis ${character.name} dans le quiz One Piece ! 🏴‍☠️ Et vous ? Découvrez-le ici : ${url}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: `Je suis ${character.name} !`,
+                    text: text,
+                    url: url
+                });
+            } else {
+                // Fallback : copier dans le presse-papier
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('📋 Lien copié dans le presse-papier !');
+                }).catch(() => {
+                    showToast('❌ Impossible de copier le lien', true);
+                });
+            }
+        }
+        
+        function addComment() {
+            if (!currentCharacter) return;
+            
+            const input = document.getElementById('comment-input');
+            const text = input.value.trim();
+            
+            if (!text) {
+                showToast('⚠️ Veuillez écrire un commentaire !', true);
+                return;
+            }
+            
+            if (text.length > 500) {
+                showToast('⚠️ Commentaire trop long (max 500 caractères)', true);
+                return;
+            }
+            
+            const comment = {
+                text: text,
+                author: `Nakama ${Math.floor(Math.random() * 9999)}`,
+                time: new Date().toLocaleString('fr-FR'),
+                id: Date.now()
+            };
+            
+            if (!comments[currentCharacter]) {
+                comments[currentCharacter] = [];
+            }
+            
+            comments[currentCharacter].unshift(comment);
+            localStorage.setItem('onepieceComments', JSON.stringify(comments));
+            
+            input.value = '';
+            loadComments();
+            showToast('💬 Commentaire ajouté !');
+            
+            // Animation de succès
+            const commentForm = document.querySelector('.comment-form');
+            commentForm.style.animation = 'pulse 0.6s ease-out';
+            setTimeout(() => {
+                commentForm.style.animation = '';
+            }, 600);
+        }
+        
+        function loadComments() {
+            if (!currentCharacter) return;
+            
+            const commentsList = document.getElementById('comments-list');
+            const characterComments = comments[currentCharacter] || [];
+            
+            if (characterComments.length === 0) {
+                commentsList.innerHTML = `
+                    <div style="text-align: center; opacity: 0.6; padding: 3rem; animation: fadeInUp 0.8s ease-out;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem; animation: float 3s ease-in-out infinite;">💭</div>
+                        <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">Aucun commentaire pour le moment.</p>
+                        <p style="opacity: 0.8;">Soyez le premier à partager votre avis !</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            commentsList.innerHTML = characterComments.map((comment, index) => 
+                `<div class="comment-item" style="animation: fadeInUp 0.6s ease-out ${index * 0.1}s both;">
+                    <div class="comment-author">🏴‍☠️ ${comment.author}</div>
+                    <div class="comment-text">${comment.text}</div>
+                    <div class="comment-time">📅 ${comment.time}</div>
+                </div>`
+            ).join('');
+        }
+        
+        function goHome() {
+            showPageTransition("Retour au port...");
+            showLoader();
+            setTimeout(() => {
+                document.getElementById('character-page').style.display = 'none';
+                document.getElementById('quiz').style.display = 'none';
+                document.getElementById('home').style.display = 'flex';
+                currentCharacter = null;
+                hideLoader();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 800);
+        }
+        
+        // Navigation directe pour les développeurs
+        function showCharacter(name) {
+            if (characters[name]) {
+                showPageTransition(`Chargement de ${characters[name].name}...`);
+                setTimeout(() => showCharacterPage(name), 1000);
+            } else {
+                console.log('Personnages disponibles:', Object.keys(characters));
+                showToast('❌ Personnage introuvable !', true);
+            }
+        }
+        
+        // Gestion des touches du clavier
+        document.addEventListener('keydown', function(e) {
+            // Échap pour revenir à l'accueil
+            if (e.key === 'Escape' && currentCharacter) {
+                goHome();
+            }
+            
+            // Entrée pour ajouter un commentaire si on est dans le champ
+            if (e.key === 'Enter' && document.activeElement.id === 'comment-input') {
+                addComment();
+            }
+        });
+        
+        // Easter egg Konami Code amélioré
+        const konamiCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+        let konamiIndex = 0;
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.keyCode === konamiCode[konamiIndex]) {
+                konamiIndex++;
+                if (konamiIndex === konamiCode.length) {
+                    // Easter egg spectaculaire !
+                    document.body.style.animation = 'glow 2s ease-in-out 3';
+                    
+                    // Créer une explosion d'emojis One Piece
+                    for (let i = 0; i < 50; i++) {
+                        setTimeout(() => {
+                            createFallingEmoji();
+                        }, i * 100);
+                    }
+                    
+                    // Effet sonore simulé
+                    createSoundWaves();
+                    
+                    setTimeout(() => {
+                        showToast("🏴‍☠️ Code secret des Chapeaux de Paille activé ! Vous êtes un vrai nakama ! 🏴‍☠️");
+                        showToast("🎵 Bink's Sake résonne dans votre cœur ! 🎵");
+                    }, 1000);
+                    konamiIndex = 0;
+                }
+            } else {
+                konamiIndex = 0;
+            }
+        });
+        
+        function createFallingEmoji() {
+            const emojis = ['🏴‍☠️', '⚓', '👑', '⚔️', '🍖', '💰', '🌊', '💀', '🦌', '📚', '🍊', '🎯', '🚬', '🔧', '💎', '⚡', '🔥', '🌸'];
+            const emoji = document.createElement('div');
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.position = 'fixed';
+            emoji.style.top = '-50px';
+            emoji.style.left = Math.random() * window.innerWidth + 'px';
+            emoji.style.fontSize = (2 + Math.random() * 2) + 'rem';
+            emoji.style.zIndex = '9999';
+            emoji.style.pointerEvents = 'none';
+            emoji.style.animation = `fall ${3 + Math.random() * 2}s linear forwards`;
+            emoji.style.textShadow = '0 0 10px rgba(255,215,0,0.8)';
+            
+            document.body.appendChild(emoji);
+            
+            setTimeout(() => document.body.removeChild(emoji), 5000);
+        }
+        
+        function createSoundWaves() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            for (let i = 0; i < 5; i++) {
+                const wave = document.createElement('div');
+                wave.style.position = 'fixed';
+                wave.style.left = centerX + 'px';
+                wave.style.top = centerY + 'px';
+                wave.style.width = '20px';
+                wave.style.height = '20px';
+                wave.style.border = '3px solid rgba(255, 215, 0, 0.8)';
+                wave.style.borderRadius = '50%';
+                wave.style.transform = 'translate(-50%, -50%)';
+                wave.style.zIndex = '9998';
+                wave.style.pointerEvents = 'none';
+                wave.style.animation = `soundWave ${2}s ease-out ${i * 0.3}s forwards`;
+                
+                document.body.appendChild(wave);
+                setTimeout(() => document.body.removeChild(wave), 2000 + i * 300);
+            }
+        }
+        
+        // Animation des ondes sonores
+        const soundWaveStyle = document.createElement('style');
+        soundWaveStyle.textContent = `
+            @keyframes soundWave {
+                0% { 
+                    transform: translate(-50%, -50%) scale(1); 
+                    opacity: 1; 
+                }
+                100% { 
+                    transform: translate(-50%, -50%) scale(8); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(soundWaveStyle);
+        
+        // Effets de parallax au scroll
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const scrolled = window.pageYOffset;
+                    const rate = scrolled * -0.3;
+                    
+                    document.querySelectorAll('.character-header').forEach(el => {
+                        el.style.transform = `translateY(${rate}px)`;
+                    });
+                    
+                    // Effet de parallax sur les particules
+                    const particles = document.querySelectorAll('.particle');
+                    particles.forEach((particle, index) => {
+                        const speed = 0.2 + (index % 3) * 0.1;
+                        particle.style.transform = `translateY(${scrolled * speed}px)`;
+                    });
+                    
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+        
+        // Gestion de la visibilité de la page (performance)
+        document.addEventListener('visibilitychange', () => {
+            const particles = document.getElementById('particles');
+            const stars = document.getElementById('stars');
+            
+            if (document.hidden) {
+                // Pause les animations coûteuses quand l'onglet n'est pas visible
+                particles.style.animationPlayState = 'paused';
+                stars.style.animationPlayState = 'paused';
+            } else {
+                // Reprendre les animations
+                particles.style.animationPlayState = 'running';
+                stars.style.animationPlayState = 'running';
+            }
+        });
+        
+        // Détection du thème sombre/clair du système
+        function updateThemeBasedOnSystem() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (prefersDark) {
+                document.body.style.filter = 'brightness(0.9) contrast(1.1)';
+            } else {
+                document.body.style.filter = 'brightness(1.1) contrast(0.95)';
+            }
+        }
+        
+        // Écouter les changements de thème système
+        window.matchMedia('(prefers-color-scheme: dark)').addListener(updateThemeBasedOnSystem);
+        
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Créer les effets visuels
+            createStars();
+            createParticles();
+            updateThemeBasedOnSystem();
+            
+            // Précharger les données avec des commentaires par défaut plus réalistes
+            if (!localStorage.getItem('onepieceComments')) {
+                const defaultComments = {
+                    luffy: [
+                        {
+                            text: "Luffy est vraiment le capitaine parfait ! Sa détermination sans faille m'inspire tous les jours ! 🔥",
+                            author: "Nakama 2847",
+                            time: "25/09/2025, 14:30",
+                            id: 1727270200000
+                        },
+                        {
+                            text: "Le Gear 5 est absolument épique ! Oda a créé quelque chose d'incroyable avec Nika !",
+                            author: "Nakama 5693",
+                            time: "25/09/2025, 12:15",
+                            id: 1727262900000
+                        }
+                    ],
+                    zoro: [
+                        {
+                            text: "Le style à trois sabres est juste légendaire ! Zoro est un monstre de détermination ! ⚔️",
+                            author: "Nakama 1592",
+                            time: "25/09/2025, 13:15",
+                            id: 1727265900000
+                        },
+                        {
+                            text: "Son sacrifice à Thriller Bark reste l'un des moments les plus forts de One Piece !",
+                            author: "Nakama 8841",
+                            time: "25/09/2025, 11:45",
+                            id: 1727261100000
+                        }
+                    ],
+                    nami: [
+                        {
+                            text: "Nami avec Zeus est devenue une vraie force ! J'adore son évolution de personnage 🌊",
+                            author: "Nakama 3721",
+                            time: "25/09/2025, 10:30",
+                            id: 1727256600000
+                        }
+                    ]
+                };
+                localStorage.setItem('onepieceComments', JSON.stringify(defaultComments));
+                comments = defaultComments;
+            }
+            
+            // Animation d'entrée spectaculaire
+            setTimeout(() => {
+                document.querySelector('.title').style.opacity = '1';
+                document.querySelector('.title').style.animation = 'fadeInUp 1.5s ease-out, float 4s ease-in-out infinite 1.5s';
+            }, 300);
+            
+            setTimeout(() => {
+                document.querySelector('.subtitle').style.opacity = '1';
+                document.querySelector('.subtitle').style.animation = 'fadeInUp 1s ease-out';
+            }, 800);
+            
+            setTimeout(() => {
+                document.querySelector('.start-btn').style.opacity = '1';
+                document.querySelector('.start-btn').style.animation = 'fadeInUp 1s ease-out, glow 3s ease-in-out infinite 1s';
+            }, 1200);
+            
+            // Précharger les images importantes
+            const importantImages = [
+                ...Object.values(characterImages),
+                ...Object.values(influenceImages)
+            ].filter(Boolean);
+            
+            importantImages.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+            
+            console.log('🏴‍☠️ One Piece Site Ultra Enhanced chargé !');
+            console.log('🎮 Essayez le code Konami : ↑↑↓↓←→←→BA');
+            console.log('🛠️ Fonctions debug disponibles : window.debugOnepiece');
+        });
+        
+        // Fonction utilitaire avancée pour les développeurs
+        window.debugOnepiece = {
+            showCharacter: showCharacter,
+            getAllCharacters: () => Object.keys(characters),
+            getCharacter: (name) => characters[name],
+            getScores: () => scores,
+            getCurrentQuestion: () => currentQuestion,
+            skipToResult: () => {
+                currentQuestion = quizQuestions.length;
+                showResult();
+            },
+            clearData: () => {
+                localStorage.removeItem('onepieceComments');
+                localStorage.removeItem('onepieceLikes');
+                showToast('🗑️ Toutes les données ont été effacées !');
+                location.reload();
+            },
+            addTestComments: (char, count = 5) => {
+                const testComments = [];
+                const sampleTexts = [
+                    "Ce personnage est incroyable !",
+                    "J'adore son développement dans l'histoire",
+                    "Un de mes personnages préférés de One Piece",
+                    "Son combat contre [ennemi] était épique !",
+                    "Sa relation avec les autres membres de l'équipage est touchante"
+                ];
+                
+                for (let i = 0; i < count; i++) {
+                    testComments.push({
+                        text: sampleTexts[i % sampleTexts.length],
+                        author: `TestNakama ${Math.floor(Math.random() * 1000)}`,
+                        time: new Date(Date.now() - Math.random() * 86400000).toLocaleString('fr-FR'),
+                        id: Date.now() + i
+                    });
+                }
+                
+                if (!comments[char]) comments[char] = [];
+                comments[char] = [...testComments, ...comments[char]];
+                localStorage.setItem('onepieceComments', JSON.stringify(comments));
+                
+                if (currentCharacter === char) loadComments();
+                showToast(`✅ ${count} commentaires de test ajoutés pour ${char} !`);
+            },
+            simulateQuiz: (targetCharacter) => {
+                // Simulation automatique du quiz pour tester
+                scores = {};
+                Object.keys(characters).forEach(char => scores[char] = 0);
+                scores[targetCharacter] = 20; // Score élevé pour le personnage cible
+                showResult();
+            },
+            triggerKonami: () => {
+                // Déclencher manuellement l'easter egg
+                document.body.style.animation = 'glow 2s ease-in-out 3';
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => createFallingEmoji(), i * 100);
+                }
+                createSoundWaves();
+                setTimeout(() => {
+                    showToast("🏴‍☠️ Easter egg déclenché manuellement ! 🏴‍☠️");
+                }, 1000);
+            },
+            getStats: () => ({
+                totalCharacters: Object.keys(characters).length,
+                totalQuestions: quizQuestions.length,
+                totalComments: Object.values(comments).reduce((sum, arr) => sum + arr.length, 0),
+                totalLikes: Object.values(likes).filter(Boolean).length,
+                currentCharacter: currentCharacter
+            }),
+            exportData: () => {
+                const data = {
+                    comments: comments,
+                    likes: likes,
+                    timestamp: new Date().toISOString()
+                };
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'onepiece_data.json';
+                link.click();
+                showToast('📥 Données exportées !');
+            }
+        };
+        
+        // Performance monitoring pour le debug
+        if (window.performance && console.time) {
+            console.time('OnePiece Site Load Time');
+            window.addEventListener('load', () => {
+                console.timeEnd('OnePiece Site Load Time');
+                console.log('🚀 Site entièrement chargé et optimisé !');
+            });
+        }
+        
+        // Gestion des erreurs globales
+        window.addEventListener('error', (e) => {
+            console.error('Erreur One Piece Site:', e.error);
+            showToast('⚠️ Une erreur inattendue s\'est produite', true);
+        });
+        
+        // Gestion de la perte de connexion
+        window.addEventListener('offline', () => {
+            showToast('📡 Connexion perdue - Mode hors ligne activé', true);
+        });
+        
+        window.addEventListener('online', () => {
+            showToast('🌐 Connexion rétablie !');
+        });
+        
+    </script>
+</body>
+</html>
